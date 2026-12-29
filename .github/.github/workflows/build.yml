@@ -1,0 +1,20 @@
+name: Build Larp IPA
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Larp
+        run: |
+          chmod +x ./scripts/build-larp.sh
+          ./scripts/build-larp.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Larp-unsigned-IPA
+          path: build/Larp-unsigned.ipa
